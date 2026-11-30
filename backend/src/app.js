@@ -9,6 +9,8 @@ import { projectRoutes } from "./routes/projectRoutes.js";
 import { dashboardRoutes } from "./routes/dashboardRoutes.js";
 import { aiRoutes } from "./routes/aiRoutes.js";
 import { generationRoutes } from "./routes/generationRoutes.js";
+import { subscriptionRoutes } from "./routes/subscriptionRoutes.js";
+import { userRoutes } from "./routes/userRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
@@ -41,6 +43,8 @@ export function createApp() {
   app.use("/api/dashboard", dashboardRoutes);
   app.use("/api/ai", aiRoutes);
   app.use("/api/generations", generationRoutes);
+  app.use("/api/subscription", subscriptionRoutes);
+  app.use("/api/users", userRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import { Eye, Star, Trash2 } from "lucide-react";
 import { getModule } from "../../../constants/modules";
+import { ROUTES } from "../../../constants/routes";
 import { formatDateTime } from "../../../utils/formatDateTime";
 import { cn } from "../../../utils/cn";
 
@@ -50,7 +52,19 @@ export function GenerationRow({ generation, busy, onView, onToggleFavorite, onDe
           <p className="truncate text-sm font-semibold text-ink">{generation.prompt}</p>
           <p className="mt-0.5 truncate text-xs text-ink-soft">
             {module?.name ?? generation.module}
-            {generation.project ? ` · ${generation.project.name}` : ""} · {formatDateTime(generation.createdAt)}
+            {generation.project ? (
+              <>
+                {" · "}
+                <Link
+                  to={ROUTES.project(generation.project.id)}
+                  className="font-medium text-primary-600 hover:underline"
+                >
+                  {generation.project.name}
+                </Link>
+              </>
+            ) : null}
+            {" · "}
+            {formatDateTime(generation.createdAt)}
           </p>
         </div>
       </div>

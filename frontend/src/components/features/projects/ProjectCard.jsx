@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { Calendar, Check, Folder, Pencil, RotateCcw, Trash2 } from "lucide-react";
 import { ProjectProgress } from "./ProjectProgress";
 import { PROJECT_STATUS_LABELS, getCategoryTheme } from "../../../constants/projects";
+import { ROUTES } from "../../../constants/routes";
 import { formatDate } from "../../../utils/formatDate";
 import { cn } from "../../../utils/cn";
 
@@ -50,7 +52,14 @@ export function ProjectCard({ project, busy, onEdit, onToggleStatus, onDelete })
       </div>
 
       <p className="mt-4 text-xs font-medium text-ink-soft">{project.category}</p>
-      <h3 className="mt-1 break-words text-lg font-semibold text-ink">{project.name}</h3>
+      <h3 className="mt-1 break-words text-lg font-semibold text-ink">
+        <Link
+          to={ROUTES.project(project.id)}
+          className="rounded-md outline-offset-2 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500"
+        >
+          {project.name}
+        </Link>
+      </h3>
       {project.description && (
         <p className="mt-2 line-clamp-2 break-words text-sm text-ink-soft">{project.description}</p>
       )}

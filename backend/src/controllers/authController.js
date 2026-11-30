@@ -1,7 +1,6 @@
 import * as authService from "../services/authService.js";
 import { env } from "../config/env.js";
-
-const REFRESH_COOKIE_NAME = "nexqor_refresh";
+import { REFRESH_COOKIE_NAME } from "../utils/cookies.js";
 
 // httpOnly: JavaScript in the browser cannot read this cookie, so a script injected into the page cannot steal it.
 // path: the browser sends it only to /api/auth/..., not to every request.

@@ -44,4 +44,7 @@ export const env = Object.freeze({
   aiProvider: process.env.AI_PROVIDER ?? "gemini",
   geminiApiKey: process.env.GEMINI_API_KEY ?? "",
   geminiModel: process.env.GEMINI_MODEL ?? "",
+  
+  // Payments. "test" = a pretend checkout (no real money). Empty = payments are switched off.
+  paymentsProvider: process.env.PAYMENTS_PROVIDER ?? "",
 });

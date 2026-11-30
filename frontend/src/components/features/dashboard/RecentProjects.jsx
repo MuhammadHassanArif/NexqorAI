@@ -58,7 +58,12 @@ export function RecentProjects({ projects, isLoading, onCreate }) {
                       <Folder className="size-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">{project.name}</p>
+                      <Link
+                        to={ROUTES.project(project.id)}
+                        className="block truncate text-sm font-semibold text-ink outline-offset-2 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500"
+                      >
+                        {project.name}
+                      </Link>
                       <p className="truncate text-xs text-ink-soft">{project.category}</p>
                     </div>
                   </div>

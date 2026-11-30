@@ -43,3 +43,11 @@ export const aiLimiter = createLimiter({
   limit: 10,
   message: "You are sending requests too fast. Please wait a minute and try again.",
 });
+
+
+// Changing a password needs the current password, so guessing it must be slow.
+export const passwordLimiter = createLimiter({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  message: "Too many password attempts. Please try again in 15 minutes.",
+});

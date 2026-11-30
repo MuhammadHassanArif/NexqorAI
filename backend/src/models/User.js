@@ -18,6 +18,12 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     status: { type: String, enum: ["active", "suspended"], default: "active" },
+    bio: { type: String, trim: true, maxlength: 160, default: "" },
+    // Saved choices. Emails will be sent once the email service exists.
+    notifications: {
+      generationCompleted: { type: Boolean, default: true },
+      productNews: { type: Boolean, default: false },
+    },
   },
   {
     timestamps: true,

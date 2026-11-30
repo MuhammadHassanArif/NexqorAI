@@ -1,9 +1,8 @@
 import mongoose from "mongoose";
+import { PROJECT_SAFETY_CAP } from "../config/plans.js";
 import { Project } from "../models/Project.js";
 import { ApiError } from "../utils/ApiError.js";
-
-// Later this limit can depend on the user's plan
-const MAX_PROJECTS_PER_USER = 100;
+import { getUserPlanState } from "./planService.js";
 
 // Finds a project only if it belongs to this user. Otherwise the answer is "not found",
 // so nobody can find out whether somebody else's project id exists.
@@ -21,16 +20,24 @@ async function getOwnedProject(userId, projectId) {
 export async function listProjects(userId) {
   const projects = await Project.find({ user: userId })
     .sort({ updatedAt: -1 })
-    .limit(MAX_PROJECTS_PER_USER);
+    .limit(PROJECT_SAFETY_CAP);
   return projects.map((project) => project.toJSON());
 }
 
 export async function createProject(userId, data) {
-  const count = await Project.countDocuments({ user: userId });
-  if (count >= MAX_PROJECTS_PER_USER) {
-    throw new ApiError(403, `You can have at most ${MAX_PROJECTS_PER_USER} projects.`, {
-      code: "PROJECT_LIMIT",
-    });
+  // The limit depends on the user's plan
+  const [{ plan }, count] = await Promise.all([
+    getUserPlanState(userId),
+    Project.countDocuments({ user: userId }),
+  ]);
+  const limit = plan.limits.projects ?? PROJECT_SAFETY_CAP;
+
+  if (count >= limit) {
+    const message =
+      plan.id === "free"
+        ? `The Free plan allows ${limit} projects. Upgrade your plan to create more.`
+        : `You can have at most ${limit} projects.`;
+    throw new ApiError(403, message, { code: "PROJECT_LIMIT" });
   }
 
   const project = await Project.create({ ...data, user: userId });

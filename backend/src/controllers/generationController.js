@@ -4,6 +4,7 @@ export async function list(req, res) {
   const generations = await generationService.listGenerations(req.user.id, {
     favorite: req.query.favorite === "true",
     module: typeof req.query.module === "string" ? req.query.module : undefined,
+    projectId: typeof req.query.project === "string" && req.query.project ? req.query.project : undefined,
   });
   res.json({ generations });
 }

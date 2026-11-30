@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { CircleHelp, CreditCard, Settings } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { AuthProvider } from "./context/AuthContext";
 import { PublicLayout } from "./layouts/PublicLayout";
 import { AuthLayout } from "./layouts/AuthLayout";
@@ -12,9 +12,12 @@ import { Login } from "./pages/auth/Login";
 import { Signup } from "./pages/auth/Signup";
 import { Overview } from "./pages/dashboard/Overview";
 import { Projects } from "./pages/dashboard/Projects";
+import { ProjectDetail } from "./pages/dashboard/ProjectDetail";
 import { Modules } from "./pages/dashboard/Modules";
 import { ModuleWorkspace } from "./pages/dashboard/ModuleWorkspace";
 import { GenerationHistory } from "./pages/dashboard/GenerationHistory";
+import { Settings } from "./pages/dashboard/Settings";
+import { Subscription } from "./pages/dashboard/Subscription";
 import { ComingSoon } from "./pages/dashboard/ComingSoon";
 import { ROUTES } from "./constants/routes";
 
@@ -42,19 +45,12 @@ export default function App() {
               <Route path={ROUTES.dashboard} element={<DashboardLayout />}>
                 <Route index element={<Overview />} />
                 <Route path="projects" element={<Projects />} />
+                <Route path="projects/:projectId" element={<ProjectDetail />} />
                 <Route path="modules" element={<Modules />} />
                 <Route path="modules/:moduleId" element={<ModuleWorkspace />} />
                 <Route path="history" element={<GenerationHistory />} />
-                <Route
-                  path="settings"
-                  element={
-                    <ComingSoon
-                      title="Settings"
-                      icon={Settings}
-                      description="Profile and notification settings are coming soon."
-                    />
-                  }
-                />
+                <Route path="settings" element={<Settings />} />
+                <Route path="subscription" element={<Subscription />} />
                 <Route
                   path="help"
                   element={
@@ -62,16 +58,6 @@ export default function App() {
                       title="Help & Support"
                       icon={CircleHelp}
                       description="Guides and support will be added here."
-                    />
-                  }
-                />
-                <Route
-                  path="subscription"
-                  element={
-                    <ComingSoon
-                      title="Subscription"
-                      icon={CreditCard}
-                      description="Plans, usage and billing will be available here."
                     />
                   }
                 />

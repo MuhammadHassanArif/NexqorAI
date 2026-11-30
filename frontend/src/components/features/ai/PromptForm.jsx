@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Sparkles } from "lucide-react";
@@ -8,7 +9,7 @@ import { cn } from "../../../utils/cn";
 
 // The box where the user describes what they need, and the Generate button.
 // It only collects and checks the input. The page decides what happens with it (onSubmit).
-export function PromptForm({ inputs, projects, isLoading, onSubmit }) {
+export function PromptForm({ inputs, projects, isLoading, onSubmit, defaultProjectId = "" }) {
   const {
     register,
     handleSubmit,
@@ -18,8 +19,15 @@ export function PromptForm({ inputs, projects, isLoading, onSubmit }) {
   } = useForm({
     resolver: zodResolver(generateSchema),
     mode: "onTouched",
-    defaultValues: { prompt: "", projectId: "" },
+    defaultValues: { prompt: "", projectId: defaultProjectId },
   });
+
+  // The project list loads after the form. Apply the project from the address once it is in the list.
+  useEffect(() => {
+    if (defaultProjectId && projects.some((project) => project.id === defaultProjectId)) {
+      setValue("projectId", defaultProjectId);
+    }
+  }, [defaultProjectId, projects, setValue]);
 
   const prompt = watch("prompt");
   const submit = handleSubmit((values) => onSubmit(values));

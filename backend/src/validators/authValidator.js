@@ -17,14 +17,14 @@ const email = z
   .regex(EMAIL_REGEX, "Enter a valid email address, like name@gmail.com.")
   .refine((value) => !value.includes(".."), "An email cannot have two dots in a row.");
 
-const fullName = z
+export const fullName = z
   .string()
   .trim()
   .min(2, "Your name must be at least 2 characters.")
   .max(30, "Your name can be at most 30 characters.")
   .regex(NAME_REGEX, "Use letters only. Spaces, dots, hyphens and apostrophes are allowed.");
 
-const newPassword = z
+export const newPassword = z
   .string()
   .min(8, "Password must be at least 8 characters.")
   .max(64, "Password can be at most 64 characters.")

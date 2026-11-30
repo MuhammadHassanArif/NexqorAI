@@ -42,10 +42,23 @@ async function getOwnedGeneration(userId, generationId) {
 }
 
 // The list leaves out the long "output" text, it is loaded only when someone opens a result
-export async function listGenerations(userId, { favorite = false, module } = {}) {
+export async function listGenerations(userId, { favorite = false, module, projectId } = {}) {
   const filter = { user: userId, status: "completed", isHidden: false };
   if (favorite) filter.favorite = true;
   if (module && MODULE_PROMPTS[module]) filter.module = module;
+
+  // A project page asks only for results saved against that project.
+  // The project must belong to this user, same rule as opening the project itself.
+  if (projectId) {
+    if (!mongoose.isValidObjectId(projectId)) {
+      throw new ApiError(404, "Project not found.", { code: "NOT_FOUND" });
+    }
+    const project = await Project.findOne({ _id: projectId, user: userId }).select("_id");
+    if (!project) {
+      throw new ApiError(404, "Project not found.", { code: "NOT_FOUND" });
+    }
+    filter.project = project._id;
+  }
 
   const generations = await Generation.find(filter)
     .select("-output")

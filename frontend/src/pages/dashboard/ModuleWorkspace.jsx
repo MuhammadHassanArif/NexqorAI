@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { PageHeader } from "../../components/common/PageHeader";
 import { PromptForm } from "../../components/features/ai/PromptForm";
@@ -21,6 +21,9 @@ function Workspace({ moduleId }) {
   usePageTitle(`${moduleConfig?.name ?? "AI Module"} | NexqorAI`);
 
   // The projects are only needed for the "Save to a project" list. If loading them fails, the list is just empty.
+  const [searchParams] = useSearchParams();
+  const presetProjectId = searchParams.get("project") ?? "";
+
   const { data: projects } = useApiData(() => projectService.list(), "projects-for-ai");
 
   const [request, setRequest] = useState(IDLE_REQUEST);
@@ -75,6 +78,7 @@ function Workspace({ moduleId }) {
           <PromptForm
             inputs={inputs}
             projects={projects ?? []}
+            defaultProjectId={presetProjectId}
             isLoading={request.status === "loading"}
             onSubmit={runGenerate}
           />

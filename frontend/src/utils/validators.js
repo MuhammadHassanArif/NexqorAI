@@ -93,7 +93,7 @@ const emailSchema = z
   .regex(EMAIL_REGEX, "Enter a valid email address, like name@gmail.com.")
   .refine((value) => !value.includes(".."), "An email cannot have two dots in a row.");
 
-const fullNameSchema = z
+export const fullNameSchema = z
   .string()
   .trim()
   .min(1, "Enter your full name.")
@@ -101,7 +101,7 @@ const fullNameSchema = z
   .max(NAME_MAX_LENGTH, `Your name can be at most ${NAME_MAX_LENGTH} characters.`)
   .regex(NAME_REGEX, "Use letters only. Spaces, dots, hyphens and apostrophes are allowed.");
 
-const newPasswordSchema = z
+export const newPasswordSchema = z
   .string()
   .min(1, "Create a password.")
   .min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters.`)

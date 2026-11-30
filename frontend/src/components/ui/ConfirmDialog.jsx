@@ -2,7 +2,8 @@ import { Modal } from "./Modal";
 import { Button } from "./Button";
 import { Alert } from "./Alert";
 
-// "Are you sure?" window, used before deleting something.
+// "Are you sure?" window.
+// tone="danger" (red button) is for deleting. tone="primary" (purple button) is for a normal choice, like upgrading.
 export function ConfirmDialog({
   open,
   onClose,
@@ -10,6 +11,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel = "Confirm",
+  tone = "danger",
   loading = false,
   error = "",
 }) {
@@ -29,7 +31,7 @@ export function ConfirmDialog({
         <Button
           onClick={onConfirm}
           loading={loading}
-          className="bg-danger text-white shadow-none hover:bg-danger/90"
+          className={tone === "danger" ? "bg-danger text-white shadow-none hover:bg-danger/90" : undefined}
         >
           {confirmLabel}
         </Button>

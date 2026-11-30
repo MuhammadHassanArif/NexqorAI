@@ -92,3 +92,12 @@ export async function rotateRefreshToken(oldToken, meta = {}) {
   });
   return { userId: record.user, refreshToken };
 }
+
+
+// Cancels every login of the user except the one that is making this request.
+// Used after a password change: other devices are logged out, this one stays.
+export async function revokeOtherRefreshTokens(userId, currentToken) {
+  const filter = { user: userId, revokedAt: null };
+  if (currentToken) filter.tokenHash = { $ne: hashToken(currentToken) };
+  await RefreshToken.updateMany(filter, { revokedAt: new Date() });
+}
